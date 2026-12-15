@@ -1,0 +1,10 @@
+Picked up JAVA_TOOL_OPTIONS: -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8
+дек. 15, 2026 1:10:33 PM by.edu.example.taskmanager.logging.JulLoggingDemo main
+INFO: JUL: application started
+дек. 15, 2026 1:10:33 PM by.edu.example.taskmanager.logging.JulLoggingDemo main
+WARNING: JUL: demonstration warning
+дек. 15, 2026 1:10:33 PM by.edu.example.taskmanager.logging.JulLoggingDemo main
+SEVERE: JUL: exception example
+java.lang.IllegalStateException: demo
+	at by.edu.example.taskmanager.logging.JulLoggingDemo.main(JulLoggingDemo.java:27)
+

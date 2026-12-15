@@ -1,80 +1,78 @@
-# Лабораторная работа: качество Java-кода, исключения и логирование
+# Лабораторная работа № 5: качество Java-кода, исключения и логирование
 
-Проект основан на учебном Task Manager из предыдущей лабораторной работы: Java 21, Spring Boot 3.5.16, Maven, REST API `/api/tasks`, модель `Task`, приоритеты `LOW/NORMAL/HIGH`, JUnit 5 и интеграционные тесты.
+Учебный проект **Task Manager** (вариант 3): Java 21, Spring Boot 3.5.16, Maven, REST API `/api/tasks`, JUnit 5, Checkstyle, PMD, SpotBugs, SLF4J + Logback, GitHub Actions.
 
-## Состав комплекта
+Выполнила: Белая Е. О., группа 472301.
 
-- `01-student-starter/` — рабочая учебная копия с заранее внесёнными дефектами. Она предназначена для первичного анализа и исправления.
-- `02-teacher-solution/` — эталонная версия после исправления. В ней настроены PMD, Checkstyle, SpotBugs, SLF4J + Logback, обработка исключений и GitHub Actions quality gate.
-- `Лабораторная_работа_Качество_Java_Исключения_Логирование.docx` — подробное пособие для преподавателя и студентов.
+## Что сделано
+
+- зафиксировано исходное состояние стартового проекта и исходные отчёты анализаторов (`docs/reports/baseline/`);
+- устранены учебные дефекты в `TaskPriorityParser` и `TaskService`;
+- проверена цепочка причин `InvalidTaskPriorityException -> IllegalArgumentException`;
+- подтверждены HTTP-коды 400/404 и единый формат `ApiError`;
+- продемонстрированы JUL, SLF4J + Logback, MDC (`X-Request-Id`), файловый журнал и ротация `.gz`;
+- локальный quality gate проходит без нарушений (`docs/reports/final/`);
+- материалы и протокол выполнения находятся в каталоге `docs/`.
 
 ## Требования
 
-- Windows 10/11;
-- JDK 21 (проверка: `java -version`);
-- Apache Maven 3.8.9+ (в исходной учебной среде использовался Maven 3.10.0; проверка: `mvn -version`);
-- Git — для этапа CI; учётная запись GitHub — для удалённого запуска Workflow.
+- JDK 21 (Temurin 21.0.13.1+2);
+- Apache Maven 3.8.9+ (проверено на 3.9.9);
+- Git.
 
-## Начать работу студенту
-
-1. Скопируйте папку `01-student-starter` в отдельный рабочий каталог, например `G:\Idea_Work\IPPRPO_01\task-manager-quality-lab`.
-2. Откройте PowerShell в корне скопированного проекта.
-3. Выполните `mvn -B -ntp clean test` и зафиксируйте поведение тестов до исправления.
-4. Получите отчёты статического анализа:
+## Основные команды
 
 ```powershell
+# Исходная диагностика (для истории)
+mvn -B -ntp clean test
 mvn -B -ntp -DskipTests clean compile checkstyle:checkstyle pmd:pmd spotbugs:spotbugs
-```
 
-5. Изучите результаты в `target/`: `checkstyle-result.xml`, `pmd.xml`, `spotbugsXml.xml`, а также HTML-отчёты `reports/checkstyle.html` и `reports/pmd.html`. Цель `compile` обязательна: SpotBugs анализирует скомпилированный байт-код.
-6. Исправьте дефекты и реализуйте требования пособия.
-7. Запустите строгую проверку:
-
-```powershell
+# Итоговая строгая проверка
 mvn -B -ntp -Pquality-gate clean verify
+
+# Изолированная демонстрация JUL
+mvn -B -ntp -DskipTests compile
+java -cp target\classes by.edu.example.taskmanager.logging.JulLoggingDemo
 ```
 
-## Проверка эталонного решения
-
-Выполните команды из каталога `02-teacher-solution`:
-
-```powershell
-mvn -B -ntp clean verify
-mvn -B -ntp -Pquality-gate clean verify
-```
-
-После успешной сборки:
-- JAR: `target\task-manager-quality-lab-1.0.0.jar`;
-- Surefire: `target\surefire-reports\`;
-- Failsafe: `target\failsafe-reports\`;
-- JaCoCo: `target\site\jacoco\index.html`.
-
-## Запуск приложения
+## Запуск приложения и проверка REST API
 
 ```powershell
 mvn spring-boot:run
 ```
 
-Проверка:
+В другом окне PowerShell:
 
 ```powershell
-Invoke-RestMethod -Uri 'http://localhost:8080/api/tasks'
-$json = '{"title":"Проверка качества","description":"Пробный запрос","priority":"HIGH"}'
-$created = Invoke-RestMethod -Method Post `
-  -Uri 'http://localhost:8080/api/tasks' `
+$json = '{"title":"Проверка качества","description":"Статический анализ","priority":"HIGH"}'
+Invoke-RestMethod -Method Post -Uri 'http://localhost:8080/api/tasks' `
   -ContentType 'application/json; charset=utf-8' `
   -Body ([Text.Encoding]::UTF8.GetBytes($json))
-$created
-Invoke-RestMethod -Uri 'http://localhost:8080/api/tasks?priority=HIGH'
+
+(Invoke-WebRequest -Uri 'http://localhost:8080/api/tasks').Headers['X-Request-Id']
+
+try {
+  Invoke-RestMethod -Uri 'http://localhost:8080/api/tasks?priority=URGENT' `
+    -Headers @{ 'X-Request-Id' = 'demo-req-400' } -ErrorAction Stop
+} catch {
+  $_.Exception.Response.StatusCode.value__
+}
+
+try {
+  Invoke-RestMethod -Uri 'http://localhost:8080/api/tasks/999999' -ErrorAction Stop
+} catch {
+  $_.Exception.Response.StatusCode.value__
+}
 ```
 
-Неправильный приоритет должен возвращать HTTP 400, а неизвестный идентификатор задачи — HTTP 404. При первом запуске рабочие задачи хранятся в памяти и очищаются при перезапуске приложения.
+Ожидается: создание задачи с кириллицей возвращает 201 и `X-Request-Id`; `priority=URGENT` — HTTP 400 и `ApiError`; несуществующий id — HTTP 404.
 
-## Логи
+## Логирование и ротация
 
-Основной Logback-конфиг: `src/main/resources/logback-spring.xml`. Текущий журнал: `logs/task-manager.log`, архивы: `logs/archive/`. Настройки можно переопределить переменными окружения `LOG_DIR`, `APP_LOG_LEVEL`, `LOG_MAX_FILE_SIZE`.
+Основной журнал: `logs/task-manager.log`; архивы: `logs/archive/`.
+Настройки: `src/main/resources/logback-spring.xml` (переменные `LOG_DIR`, `APP_LOG_LEVEL`, `LOG_MAX_FILE_SIZE`).
 
-Пример теста ротации в PowerShell (перед стартом приложения):
+Проверка ротации с уменьшенным порогом:
 
 ```powershell
 $env:LOG_DIR = 'logs-lab'
@@ -83,18 +81,19 @@ $env:APP_LOG_LEVEL = 'DEBUG'
 mvn spring-boot:run
 ```
 
-В другом окне PowerShell создайте серию запросов POST (см. пособие), затем проверьте `logs-lab\archive`. После демонстрации удалите переменные окружения командой `Remove-Item Env:LOG_DIR, Env:LOG_MAX_FILE_SIZE, Env:APP_LOG_LEVEL -ErrorAction SilentlyContinue`.
-
-Для сравнения JUL запустите после компиляции:
+После серии POST-запросов в `logs-lab/archive` появляются архивы `task-manager.*.log.gz`.
+После проверки переменные окружения очищаются:
 
 ```powershell
-java -cp target\classes by.edu.example.taskmanager.logging.JulLoggingDemo
+Remove-Item Env:LOG_DIR, Env:LOG_MAX_FILE_SIZE, Env:APP_LOG_LEVEL -ErrorAction SilentlyContinue
 ```
 
 ## CI
 
-В эталонном проекте находится `.github/workflows/quality.yml`. После публикации проекта в GitHub Workflow выполняется на `windows-latest`, устанавливает Temurin JDK 21 и запускает `mvn -B -ntp -Pquality-gate clean verify`. При нарушениях quality gate Job получает статус failure; диагностические отчёты загружаются даже при ошибке.
+Workflow `.github/workflows/quality.yml` (`Java Quality Gate`) запускается на `windows-latest`, устанавливает Temurin JDK 21 и выполняет:
 
-## Важное замечание о проверке
+```powershell
+mvn -B -ntp -Pquality-gate clean verify
+```
 
-Проект и инструкции подготовлены под Maven и JDK 21. В среде подготовки комплекта Maven не был установлен, поэтому здесь не выполнялся фактический `mvn clean verify`; перед раздачей группе преподавателю следует выполнить обе Maven-команды в своей Windows-среде и сверить фактические версии плагинов с локальным Maven Central.
+Отчёты и результаты тестов публикуются артефактом `java-quality-reports` даже при падении проверки.

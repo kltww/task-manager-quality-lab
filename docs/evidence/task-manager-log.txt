@@ -1,0 +1,15 @@
+2026-12-15 13:13:36.382 INFO  [background-preinit] [requestId=none] o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.3.Final
+2026-12-15 13:13:36.460 INFO  [main] [requestId=none] b.e.e.t.TaskManagerApplication - Starting TaskManagerApplication v1.0.0 using Java 21.0.13.1 with PID 27116 (C:\Users\Ekaterina\Desktop\ИИП\5\target\task-manager-quality-lab-1.0.0.jar started by Ekaterina in C:\Users\Ekaterina\Desktop\ИИП\5)
+2026-12-15 13:13:36.462 INFO  [main] [requestId=none] b.e.e.t.TaskManagerApplication - No active profile set, falling back to 1 default profile: "default"
+2026-12-15 13:13:37.655 INFO  [main] [requestId=none] o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-12-15 13:13:37.659 INFO  [main] [requestId=none] o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-12-15 13:13:37.661 INFO  [main] [requestId=none] o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.55]
+2026-12-15 13:13:37.695 INFO  [main] [requestId=none] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-12-15 13:13:38.049 INFO  [main] [requestId=none] o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2026-12-15 13:13:38.103 INFO  [main] [requestId=none] b.e.e.t.TaskManagerApplication - Started TaskManagerApplication in 2.25 seconds (process running for 2.736)
+2026-12-15 13:13:39.472 INFO  [http-nio-8080-exec-1] [requestId=none] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-15 13:13:40.098 INFO  [http-nio-8080-exec-3] [requestId=c4eea1aa] b.e.e.t.service.TaskService - Task created: id=1, priority=HIGH
+2026-12-15 13:13:40.144 WARN  [http-nio-8080-exec-6] [requestId=demo-req-400] b.e.e.t.web.ApiExceptionHandler - Request rejected: unknown task priority
+2026-12-15 13:13:40.166 WARN  [http-nio-8080-exec-7] [requestId=10f772fd] b.e.e.t.web.ApiExceptionHandler - Task not found: id=999999
+2026-12-15 13:13:40.172 INFO  [http-nio-8080-exec-8] [requestId=da06eb2d] b.e.e.t.service.TaskService - Task created: id=2, priority=LOW
+2026-12-15 13:13:40.199 WARN  [http-nio-8080-exec-9] [requestId=6441036e] b.e.e.t.web.ApiExceptionHandler - Request validation failed

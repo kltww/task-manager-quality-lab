@@ -1,0 +1,13 @@
+2026-12-15 13:14:00.894 INFO  [background-preinit] [requestId=none] o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.3.Final
+2026-12-15 13:14:00.998 INFO  [main] [requestId=none] b.e.e.t.TaskManagerApplication - Starting TaskManagerApplication v1.0.0 using Java 21.0.13.1 with PID 964 (C:\Users\Ekaterina\Desktop\ИИП\5\target\task-manager-quality-lab-1.0.0.jar started by Ekaterina in C:\Users\Ekaterina\Desktop\ИИП\5)
+2026-12-15 13:14:01.000 DEBUG [main] [requestId=none] b.e.e.t.TaskManagerApplication - Running with Spring Boot v3.5.16, Spring v6.2.19
+2026-12-15 13:14:01.001 INFO  [main] [requestId=none] b.e.e.t.TaskManagerApplication - No active profile set, falling back to 1 default profile: "default"
+2026-12-15 13:14:02.286 INFO  [main] [requestId=none] o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-12-15 13:14:02.289 INFO  [main] [requestId=none] o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-12-15 13:14:02.289 INFO  [main] [requestId=none] o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.55]
+2026-12-15 13:14:02.316 INFO  [main] [requestId=none] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+...
+2026-12-15 13:14:04.610 DEBUG [http-nio-8080-exec-10] [requestId=89827844] b.e.e.t.service.TaskService - Creating task: priority=NORMAL
+2026-12-15 13:14:04.610 INFO  [http-nio-8080-exec-10] [requestId=89827844] b.e.e.t.service.TaskService - Task created: id=29, priority=NORMAL
+2026-12-15 13:14:04.625 DEBUG [http-nio-8080-exec-1] [requestId=4f86defe] b.e.e.t.service.TaskService - Creating task: priority=NORMAL
+2026-12-15 13:14:04.626 INFO  [http-nio-8080-exec-1] [requestId=4f86defe] b.e.e.t.service.TaskService - Task created: id=30, priority=NORMAL

@@ -1,0 +1,15 @@
+Log rotation verification (LOG_DIR=logs-lab, LOG_MAX_FILE_SIZE=10KB, APP_LOG_LEVEL=DEBUG)
+Generated 300 POST /api/tasks requests.
+
+Files under logs-lab:
+logs-lab\archive\task-manager.2026-12-15.0.log.gz  (1517 bytes)
+logs-lab\archive\task-manager.2026-12-15.1.log.gz  (1019 bytes)
+logs-lab\archive\task-manager.2026-12-15.2.log.gz  (1024 bytes)
+logs-lab\archive\task-manager.2026-12-15.3.log.gz  (1034 bytes)
+logs-lab\archive\task-manager.2026-12-15.4.log.gz  (1018 bytes)
+logs-lab\archive\task-manager.2026-12-15.5.log.gz  (1035 bytes)
+logs-lab\archive\task-manager.2026-12-15.6.log.gz  (1022 bytes)
+logs-lab\archive\task-manager.2026-12-15.7.log.gz  (1046 bytes)
+logs-lab\task-manager.log  (3071 bytes)
+
+Archive .gz count: 8
