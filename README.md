@@ -90,6 +90,8 @@ Remove-Item Env:LOG_DIR, Env:LOG_MAX_FILE_SIZE, Env:APP_LOG_LEVEL -ErrorAction S
 
 ## CI
 
+Репозиторий: <https://github.com/kltww/task-manager-quality-lab>.
+
 Workflow `.github/workflows/quality.yml` (`Java Quality Gate`) запускается на `windows-latest`, устанавливает Temurin JDK 21 и выполняет:
 
 ```powershell
@@ -97,3 +99,11 @@ mvn -B -ntp -Pquality-gate clean verify
 ```
 
 Отчёты и результаты тестов публикуются артефактом `java-quality-reports` даже при падении проверки.
+
+Проверенные сценарии:
+
+- успешный прогон `main`: [run 49517964610](https://github.com/kltww/task-manager-quality-lab/actions/runs/49517964610) — `success`, артефакт `java-quality-reports` скачан;
+- отрицательный прогон в ветке `feature/negative-gate-test` с временно возвращённым `System.out.println`: [run 49518450459](https://github.com/kltww/task-manager-quality-lab/actions/runs/49518450459) — `failure` на шаге quality gate (PMD `SystemPrintln`), артефакт с отчётом об ошибке опубликован;
+- повторный прогон после удаления дефекта: [run 49518766915](https://github.com/kltww/task-manager-quality-lab/actions/runs/49518766915) — `success`.
+
+Материалы и полный отчёт: `docs/ОТЧЕТ_ЛР5_Качество_Java.docx`, протокол: `docs/PROTOCOL.md`.

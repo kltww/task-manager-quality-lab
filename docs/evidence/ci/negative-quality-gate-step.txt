@@ -1,0 +1,170 @@
+﻿2026-12-15T10:26:31.6944761Z ##[group]Run mvn -B -ntp -Pquality-gate clean verify
+2026-12-15T10:26:31.6945579Z [36;1mmvn -B -ntp -Pquality-gate clean verify[0m
+2026-12-15T10:26:31.7019622Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-15T10:26:31.7019984Z env:
+2026-12-15T10:26:31.7020322Z   JAVA_HOME: C:\hostedtoolcache\windows\Java_Temurin-Hotspot_jdk\21.0.13-100000002.0\x64
+2026-12-15T10:26:31.7020939Z   JAVA_HOME_21_X64: C:\hostedtoolcache\windows\Java_Temurin-Hotspot_jdk\21.0.13-100000002.0\x64
+2026-12-15T10:26:31.7021389Z   MAVEN_ARGS: -ntp
+2026-12-15T10:26:31.7021576Z ##[endgroup]
+2026-12-15T10:26:35.4070126Z [INFO] Scanning for projects...
+2026-12-15T10:26:35.8451646Z [INFO] 
+2026-12-15T10:26:35.8452306Z [INFO] --------------< by.edu.example:task-manager-quality-lab >---------------
+2026-12-15T10:26:35.8453630Z [INFO] Building Task Manager Quality Lab 1.0.0
+2026-12-15T10:26:35.8456636Z [INFO]   from pom.xml
+2026-12-15T10:26:35.8458470Z [INFO] --------------------------------[ jar ]---------------------------------
+2026-12-15T10:26:36.5494126Z [INFO] 
+2026-12-15T10:26:36.5498116Z [INFO] --- clean:3.4.1:clean (default-clean) @ task-manager-quality-lab ---
+2026-12-15T10:26:36.6930965Z [INFO] 
+2026-12-15T10:26:36.6931825Z [INFO] --- jacoco:0.8.15:prepare-agent (default) @ task-manager-quality-lab ---
+2026-12-15T10:26:36.8308993Z [INFO] argLine set to -javaagent:C:\\Users\\runneradmin\\.m2\\repository\\org\\jacoco\\org.jacoco.agent\\0.8.15\\org.jacoco.agent-0.8.15-runtime.jar=destfile=D:\\a\\task-manager-quality-lab\\task-manager-quality-lab\\target\\jacoco.exec
+2026-12-15T10:26:36.8312467Z [INFO] 
+2026-12-15T10:26:36.8314136Z [INFO] --- resources:3.3.1:resources (default-resources) @ task-manager-quality-lab ---
+2026-12-15T10:26:36.9952510Z [INFO] Copying 1 resource from src\main\resources to target\classes
+2026-12-15T10:26:37.0127170Z [INFO] Copying 1 resource from src\main\resources to target\classes
+2026-12-15T10:26:37.0158836Z [INFO] 
+2026-12-15T10:26:37.0159548Z [INFO] --- compiler:3.14.1:compile (default-compile) @ task-manager-quality-lab ---
+2026-12-15T10:26:37.2629147Z [INFO] Recompiling the module because of changed source code.
+2026-12-15T10:26:37.2887132Z [INFO] Compiling 18 source files with javac [debug parameters release 21] to target\classes
+2026-12-15T10:26:39.7712955Z [INFO] 
+2026-12-15T10:26:39.7713666Z [INFO] --- resources:3.3.1:testResources (default-testResources) @ task-manager-quality-lab ---
+2026-12-15T10:26:39.7808128Z [INFO] skip non existing resourceDirectory D:\a\task-manager-quality-lab\task-manager-quality-lab\src\test\resources
+2026-12-15T10:26:39.7809341Z [INFO] 
+2026-12-15T10:26:39.7810683Z [INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ task-manager-quality-lab ---
+2026-12-15T10:26:39.7938216Z [INFO] Recompiling the module because of changed dependency.
+2026-12-15T10:26:39.7948497Z [INFO] Compiling 3 source files with javac [debug parameters release 21] to target\test-classes
+2026-12-15T10:26:40.4193581Z [INFO] 
+2026-12-15T10:26:40.4194671Z [INFO] --- surefire:3.6.1:test (default-test) @ task-manager-quality-lab ---
+2026-12-15T10:26:40.7098606Z [INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+2026-12-15T10:26:40.8198472Z [INFO] 
+2026-12-15T10:26:40.8199009Z [INFO] -------------------------------------------------------
+2026-12-15T10:26:40.8199554Z [INFO]  T E S T S
+2026-12-15T10:26:40.8199967Z [INFO] -------------------------------------------------------
+2026-12-15T10:26:42.5348636Z [INFO] Running by.edu.example.taskmanager.service.TaskPriorityParserTest
+2026-12-15T10:26:42.8266309Z [INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.135 s -- in by.edu.example.taskmanager.service.TaskPriorityParserTest
+2026-12-15T10:26:42.8268246Z [INFO] Running by.edu.example.taskmanager.service.TaskServiceTest
+2026-12-15T10:26:43.0290044Z negative gate test
+2026-12-15T10:26:43.0291378Z 10:26:42.976 [main] INFO by.edu.example.taskmanager.service.TaskService -- Task created: id=1, priority=LOW
+2026-12-15T10:26:43.0310170Z 10:26:42.986 [main] INFO by.edu.example.taskmanager.service.TaskService -- Task status changed: id=1, status=IN_PROGRESS
+2026-12-15T10:26:43.0313462Z 10:26:42.988 [main] INFO by.edu.example.taskmanager.service.TaskService -- Task priority changed: id=1, priority=HIGH
+2026-12-15T10:26:43.0314378Z negative gate test
+2026-12-15T10:26:43.0317028Z 10:26:43.000 [main] INFO by.edu.example.taskmanager.service.TaskService -- Task created: id=1, priority=NORMAL
+2026-12-15T10:26:43.0651395Z negative gate test
+2026-12-15T10:26:43.0659962Z 10:26:43.042 [main] INFO by.edu.example.taskmanager.service.TaskService -- Task created: id=1, priority=NORMAL
+2026-12-15T10:26:43.0663671Z negative gate test
+2026-12-15T10:26:43.0664685Z 10:26:43.044 [main] INFO by.edu.example.taskmanager.service.TaskService -- Task created: id=2, priority=NORMAL
+2026-12-15T10:26:43.0741948Z negative gate test
+2026-12-15T10:26:43.0745347Z 10:26:43.054 [main] INFO by.edu.example.taskmanager.service.TaskService -- Task created: id=1, priority=LOW
+2026-12-15T10:26:43.0747802Z negative gate test
+2026-12-15T10:26:43.0753229Z 10:26:43.056 [main] INFO by.edu.example.taskmanager.service.TaskService -- Task created: id=2, priority=HIGH
+2026-12-15T10:26:43.0927793Z negative gate test
+2026-12-15T10:26:43.0929308Z 10:26:43.066 [main] INFO by.edu.example.taskmanager.service.TaskService -- Task created: id=1, priority=NORMAL
+2026-12-15T10:26:43.0942292Z 10:26:43.066 [main] INFO by.edu.example.taskmanager.service.TaskService -- Task deleted: id=1
+2026-12-15T10:26:43.0951128Z negative gate test
+2026-12-15T10:26:43.0952221Z 10:26:43.072 [main] INFO by.edu.example.taskmanager.service.TaskService -- Task created: id=1, priority=HIGH
+2026-12-15T10:26:43.1293181Z [INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.390 s -- in by.edu.example.taskmanager.service.TaskServiceTest
+2026-12-15T10:26:43.1866892Z [INFO] 
+2026-12-15T10:26:43.1867270Z [INFO] Results:
+2026-12-15T10:26:43.1867612Z [INFO] 
+2026-12-15T10:26:43.1874378Z [INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0
+2026-12-15T10:26:43.1874741Z [INFO] 
+2026-12-15T10:26:43.1922025Z [INFO] 
+2026-12-15T10:26:43.1922552Z [INFO] --- jar:3.4.2:jar (default-jar) @ task-manager-quality-lab ---
+2026-12-15T10:26:43.5298671Z [INFO] Building jar: D:\a\task-manager-quality-lab\task-manager-quality-lab\target\task-manager-quality-lab-1.0.0.jar
+2026-12-15T10:26:43.5744258Z [INFO] 
+2026-12-15T10:26:43.5745440Z [INFO] --- spring-boot:3.5.16:repackage (repackage) @ task-manager-quality-lab ---
+2026-12-15T10:26:44.0757943Z [INFO] Replacing main artifact D:\a\task-manager-quality-lab\task-manager-quality-lab\target\task-manager-quality-lab-1.0.0.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+2026-12-15T10:26:44.0762381Z [INFO] The original artifact has been renamed to D:\a\task-manager-quality-lab\task-manager-quality-lab\target\task-manager-quality-lab-1.0.0.jar.original
+2026-12-15T10:26:44.0771284Z [INFO] 
+2026-12-15T10:26:44.0773244Z [INFO] --- failsafe:3.6.1:integration-test (default) @ task-manager-quality-lab ---
+2026-12-15T10:26:44.2390225Z [INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+2026-12-15T10:26:44.2910165Z [INFO] 
+2026-12-15T10:26:44.2910994Z [INFO] -------------------------------------------------------
+2026-12-15T10:26:44.2911731Z [INFO]  T E S T S
+2026-12-15T10:26:44.2912366Z [INFO] -------------------------------------------------------
+2026-12-15T10:26:45.7318870Z [INFO] Running by.edu.example.taskmanager.web.TaskControllerIT
+2026-12-15T10:26:46.1209092Z 10:26:46.060 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [by.edu.example.taskmanager.web.TaskControllerIT]: TaskControllerIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-15T10:26:46.4268458Z 10:26:46.374 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration by.edu.example.taskmanager.TaskManagerApplication for test class by.edu.example.taskmanager.web.TaskControllerIT
+2026-12-15T10:26:47.8726465Z 
+2026-12-15T10:26:47.8727621Z   .   ____          _            __ _ _
+2026-12-15T10:26:47.8728314Z  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+2026-12-15T10:26:47.8728917Z ( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+2026-12-15T10:26:47.8729569Z  \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+2026-12-15T10:26:47.8730125Z   '  |____| .__|_| |_|_| |_\__, | / / / /
+2026-12-15T10:26:47.8730681Z  =========|_|==============|___/=/_/_/_/
+2026-12-15T10:26:47.8731120Z 
+2026-12-15T10:26:47.8737007Z  :: Spring Boot ::               (v3.5.16)
+2026-12-15T10:26:47.8737591Z 
+2026-12-15T10:26:47.8738576Z 2026-12-15 10:26:47.852 INFO  [background-preinit] [requestId=none] o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.3.Final
+2026-12-15T10:26:48.0964808Z 2026-12-15 10:26:48.028 INFO  [main] [requestId=none] b.e.e.t.web.TaskControllerIT - Starting TaskControllerIT using Java 21.0.13.1 with PID 9176 (started by runneradmin in D:\a\task-manager-quality-lab\task-manager-quality-lab)
+2026-12-15T10:26:48.0978173Z 2026-12-15 10:26:48.030 INFO  [main] [requestId=none] b.e.e.t.web.TaskControllerIT - No active profile set, falling back to 1 default profile: "default"
+2026-12-15T10:26:49.9310271Z 2026-12-15 10:26:49.862 INFO  [main] [requestId=none] o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-auto-1"]
+2026-12-15T10:26:49.9312204Z 2026-12-15 10:26:49.866 INFO  [main] [requestId=none] o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-12-15T10:26:49.9343040Z 2026-12-15 10:26:49.867 INFO  [main] [requestId=none] o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.55]
+2026-12-15T10:26:50.0370127Z 2026-12-15 10:26:49.962 INFO  [main] [requestId=none] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-12-15T10:26:51.4910536Z 2026-12-15 10:26:51.422 INFO  [main] [requestId=none] o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-auto-1"]
+2026-12-15T10:26:51.4912014Z 2026-12-15 10:26:51.462 INFO  [main] [requestId=none] b.e.e.t.web.TaskControllerIT - Started TaskControllerIT in 4.768 seconds (process running for 7.051)
+2026-12-15T10:26:51.5278186Z Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+2026-12-15T10:26:51.8099861Z OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+2026-12-15T10:26:51.8600251Z WARNING: A Java agent has been loaded dynamically (C:\Users\runneradmin\.m2\repository\net\bytebuddy\byte-buddy-agent\1.17.8\byte-buddy-agent-1.17.8.jar)
+2026-12-15T10:26:51.8602172Z WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+2026-12-15T10:26:51.8603863Z WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+2026-12-15T10:26:51.8605542Z WARNING: Dynamic loading of agents will be disallowed by default in a future release
+2026-12-15T10:26:52.8538128Z 2026-12-15 10:26:52.835 INFO  [http-nio-auto-1-exec-1] [requestId=none] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-15T10:26:53.0644169Z negative gate test
+2026-12-15T10:26:53.0675216Z 2026-12-15 10:26:53.048 INFO  [http-nio-auto-1-exec-1] [requestId=2b0d3ae0] b.e.e.t.service.TaskService - Task created: id=1, priority=NORMAL
+2026-12-15T10:26:53.2714889Z negative gate test
+2026-12-15T10:26:53.2723483Z 2026-12-15 10:26:53.233 INFO  [http-nio-auto-1-exec-4] [requestId=bfcc9dfa] b.e.e.t.service.TaskService - Task created: id=2, priority=LOW
+2026-12-15T10:26:53.2725131Z negative gate test
+2026-12-15T10:26:53.2726179Z 2026-12-15 10:26:53.242 INFO  [http-nio-auto-1-exec-3] [requestId=1b6e0b4c] b.e.e.t.service.TaskService - Task created: id=3, priority=HIGH
+2026-12-15T10:26:53.3140473Z 2026-12-15 10:26:53.292 WARN  [http-nio-auto-1-exec-7] [requestId=ec5ff447] b.e.e.t.web.ApiExceptionHandler - Task not found: id=987654321
+2026-12-15T10:26:53.3524981Z 2026-12-15 10:26:53.320 WARN  [http-nio-auto-1-exec-6] [requestId=bc995c24] b.e.e.t.web.ApiExceptionHandler - Request rejected: unknown task priority
+2026-12-15T10:26:53.3869529Z negative gate test
+2026-12-15T10:26:53.3871223Z 2026-12-15 10:26:53.342 INFO  [http-nio-auto-1-exec-8] [requestId=0eaec8be] b.e.e.t.service.TaskService - Task created: id=4, priority=LOW
+2026-12-15T10:26:53.3877365Z 2026-12-15 10:26:53.364 INFO  [http-nio-auto-1-exec-10] [requestId=a1051f0a] b.e.e.t.service.TaskService - Task status changed: id=4, status=IN_PROGRESS
+2026-12-15T10:26:53.3880479Z 2026-12-15 10:26:53.381 INFO  [http-nio-auto-1-exec-9] [requestId=01ae0022] b.e.e.t.service.TaskService - Task priority changed: id=4, priority=HIGH
+2026-12-15T10:26:53.4264145Z [INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 7.674 s -- in by.edu.example.taskmanager.web.TaskControllerIT
+2026-12-15T10:26:54.0344502Z [INFO] 
+2026-12-15T10:26:54.0344879Z [INFO] Results:
+2026-12-15T10:26:54.0345221Z [INFO] 
+2026-12-15T10:26:54.0351275Z [INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0
+2026-12-15T10:26:54.0351853Z [INFO] 
+2026-12-15T10:26:54.0418650Z [INFO] 
+2026-12-15T10:26:54.0419157Z [INFO] --- failsafe:3.6.1:verify (default) @ task-manager-quality-lab ---
+2026-12-15T10:26:54.3145653Z [INFO] 
+2026-12-15T10:26:54.3146119Z [INFO] --- jacoco:0.8.15:report (report) @ task-manager-quality-lab ---
+2026-12-15T10:26:54.3195929Z [INFO] Loading execution data file D:\a\task-manager-quality-lab\task-manager-quality-lab\target\jacoco.exec
+2026-12-15T10:26:54.4457756Z [INFO] Analyzed bundle 'Task Manager Quality Lab' with 18 classes
+2026-12-15T10:26:54.6236075Z [INFO] 
+2026-12-15T10:26:54.6237618Z [INFO] --- checkstyle:3.6.0:check (checkstyle-quality-gate) @ task-manager-quality-lab ---
+2026-12-15T10:26:56.2908560Z [INFO] Starting audit...
+2026-12-15T10:26:56.2910759Z Audit done.
+2026-12-15T10:26:56.3043582Z [INFO] You have 0 Checkstyle violations.
+2026-12-15T10:26:56.3046888Z [INFO] 
+2026-12-15T10:26:56.3047988Z [INFO] >>> pmd:3.28.0:check (pmd-quality-gate) > :pmd @ task-manager-quality-lab >>>
+2026-12-15T10:26:56.3709042Z [INFO] 
+2026-12-15T10:26:56.3713054Z [INFO] --- pmd:3.28.0:pmd (pmd) @ task-manager-quality-lab ---
+2026-12-15T10:26:56.8760163Z [WARNING] Unable to locate Source XRef to link to -- DISABLED
+2026-12-15T10:26:56.8764700Z [WARNING] Unable to locate Source XRef to link to -- DISABLED
+2026-12-15T10:26:56.8969909Z [INFO] PMD version: 7.17.0
+2026-12-15T10:26:58.7333898Z [WARNING] Unable to find a URL to the parent project. The parent menu will NOT be added.
+2026-12-15T10:26:58.7378433Z [INFO] Rendering content with org.apache.maven.skins:maven-fluido-skin:jar:2.0.0-M9 skin
+2026-12-15T10:26:59.0801945Z [INFO] 
+2026-12-15T10:26:59.0802879Z [INFO] <<< pmd:3.28.0:check (pmd-quality-gate) < :pmd @ task-manager-quality-lab <<<
+2026-12-15T10:26:59.0803762Z [INFO] 
+2026-12-15T10:26:59.0804142Z [INFO] 
+2026-12-15T10:26:59.0804799Z [INFO] --- pmd:3.28.0:check (pmd-quality-gate) @ task-manager-quality-lab ---
+2026-12-15T10:26:59.0869468Z [WARNING] PMD Failure: by.edu.example.taskmanager.service.TaskService:39 Rule:SystemPrintln Priority:2 Usage of System.out/err.
+2026-12-15T10:26:59.0876416Z [INFO] ------------------------------------------------------------------------
+2026-12-15T10:26:59.0877175Z [INFO] BUILD FAILURE
+2026-12-15T10:26:59.0877754Z [INFO] ------------------------------------------------------------------------
+2026-12-15T10:26:59.0899269Z [INFO] Total time:  23.793 s
+2026-12-15T10:26:59.0909233Z [INFO] Finished at: 2026-12-15T10:26:59Z
+2026-12-15T10:26:59.0915090Z [INFO] ------------------------------------------------------------------------
+2026-12-15T10:26:59.0926663Z [ERROR] Failed to execute goal org.apache.maven.plugins:maven-pmd-plugin:3.28.0:check (pmd-quality-gate) on project task-manager-quality-lab: PMD 7.17.0 has found 1 violation. For more details see: D:\a\task-manager-quality-lab\task-manager-quality-lab\target\pmd.xml -> [Help 1]
+2026-12-15T10:26:59.0932596Z [ERROR] 
+2026-12-15T10:26:59.0935355Z [ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+2026-12-15T10:26:59.0938982Z [ERROR] Re-run Maven using the -X switch to enable full debug logging.
+2026-12-15T10:26:59.0939606Z [ERROR] 
+2026-12-15T10:26:59.0940290Z [ERROR] For more information about the errors and possible solutions, please read the following articles:
+2026-12-15T10:26:59.0944320Z [ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
+2026-12-15T10:26:59.2353734Z ##[error]Process completed with exit code 1.
